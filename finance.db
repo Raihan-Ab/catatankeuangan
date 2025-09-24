@@ -1,0 +1,35 @@
+-- Tabel user
+CREATE TABLE Users (
+    UserID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Username TEXT NOT NULL UNIQUE,
+    Password TEXT NOT NULL
+);
+
+-- Tabel kategori
+CREATE TABLE Categories (
+    CategoryID INTEGER PRIMARY KEY AUTOINCREMENT,
+    CategoryName TEXT NOT NULL
+);
+
+-- Tabel sub kategori
+CREATE TABLE SubCategories (
+    SubCategoryID INTEGER PRIMARY KEY AUTOINCREMENT,
+    CategoryID INTEGER,
+    SubCategoryName TEXT NOT NULL,
+    FOREIGN KEY(CategoryID) REFERENCES Categories(CategoryID)
+);
+
+-- Tabel transaksi
+CREATE TABLE Transactions (
+    TransactionID INTEGER PRIMARY KEY AUTOINCREMENT,
+    UserID INTEGER,
+    Type TEXT, -- 'Pemasukan' atau 'Pengeluaran'
+    CategoryID INTEGER,
+    SubCategoryID INTEGER,
+    Amount REAL,
+    Note TEXT,
+    Date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(UserID) REFERENCES Users(UserID),
+    FOREIGN KEY(CategoryID) REFERENCES Categories(CategoryID),
+    FOREIGN KEY(SubCategoryID) REFERENCES SubCategories(SubCategoryID)
+);
